@@ -1,0 +1,161 @@
+---
+import SmoothScroll from "./SmoothScroll.astro";
+import Cursor from "./Cursor.tsx";
+import ScrollProgress from "./ScrollProgress.tsx";
+import Navbar from "./Navbar.tsx";
+import Hero from "./Hero.tsx";
+import Manifesto from "./Manifesto.tsx";
+import Services from "./Services.tsx";
+import Process from "./Process.tsx";
+import Gallery from "./Gallery.tsx";
+import Differentials from "./Differentials.tsx";
+import Experiencia from "./Experiencia.tsx";
+import Faq from "./Faq.tsx";
+import Contact from "./Contact.tsx";
+import Footer from "./Footer.tsx";
+import ConceptBanner from "./ConceptBanner.tsx";
+---
+
+<SmoothScroll />
+
+<Cursor client:load />
+<ScrollProgress client:load />
+<Navbar client:load />
+
+<main id="conteudo">
+  <Hero client:load />
+  <Manifesto client:visible />
+  <Services client:visible />
+  <Process client:visible />
+  <Gallery client:visible />
+  <Differentials client:visible />
+  <Experiencia client:visible />
+  <Faq client:visible />
+  <Contact client:visible />
+</main>
+
+<Footer client:visible />
+<ConceptBanner client:load />
+
+<style is:global>
+  @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+
+  :root {
+    /* Darkroom Monograph palette */
+    --color-canvas: #0e0b08;
+    --color-surface: #14100b;
+    --color-surface-elevated: #1c1712;
+    --color-text: #f2ebdd;
+    --color-text-muted: #a89b85;
+    --color-text-faint: #8c7f6a;
+    --color-border: #2a2218;
+    --color-border-bright: #3a3022;
+    --color-accent: #d97706;
+    --color-accent-bright: #f59e0b;
+    --color-accent-deep: #9a3412;
+    --color-accent-contrast: #0e0b08;
+    --color-cool: #3b5554;
+
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Manrope", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --radius-control: 999px;
+    --radius-card: 4px;
+    --radius-stage: 2px;
+
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-elevated: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+    --focus-ring: 0 0 0 2px var(--color-accent-bright);
+  }
+
+  html {
+    padding-top: 0 !important;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    padding-top: 0 !important;
+  }
+
+  /* Hide native cursor only when custom cursor is active (pointer:fine, no reduced motion) */
+  @media (hover: hover) and (pointer: fine) {
+    body.custom-cursor-active,
+    body.custom-cursor-active * {
+      cursor: none !important;
+    }
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  /* Focus visibility */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-accent-bright);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Display type defaults */
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-feature-settings: "zero";
+  }
+
+  /* Eyebrow / metadata label */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  /* Grain texture overlay */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* Hairline divider */
+  .hairline {
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  /* Smooth anchor offset for sticky nav */
+  section[id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
